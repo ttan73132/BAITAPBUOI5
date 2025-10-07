@@ -16,6 +16,9 @@ namespace BAITAPBUOI5
     {
         private string currentFile = "";   
         private static int openForms = 0;
+        private int lastSelectionStart = 0;
+        private int lastSelectionLength = 0;
+
         public Form1()
         {
             InitializeComponent();
@@ -39,7 +42,7 @@ namespace BAITAPBUOI5
 
             // --- Size ---
             List<int> listSize = new List<int>
-    { 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72 };
+            { 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72 };
             var sizeAuto = new AutoCompleteStringCollection();
             toolStripComboBox2.Items.Clear();
             foreach (var s in listSize)
@@ -55,6 +58,15 @@ namespace BAITAPBUOI5
             toolStripComboBox1.Text = "Tahoma";
             toolStripComboBox2.Text = "14";
             richTextBox1.Font = new Font("Tahoma", 14);
+
+            // --- Gán sự kiện ---
+            toolStripComboBox1.SelectedIndexChanged += toolStripComboBox1_SelectedIndexChanged;
+            toolStripComboBox2.SelectedIndexChanged += toolStripComboBox2_SelectedIndexChanged;
+
+            // 🩵 Gắn sự kiện MouseDown để giữ vùng chọn khi click
+            toolStripComboBox1.MouseDown += toolStripComboBox1_MouseDown;
+            toolStripComboBox2.MouseDown += toolStripComboBox2_MouseDown;
+            richTextBox1.SelectionChanged += richTextBox1_SelectionChanged;
         }
 
         //Tạo văn bản mới
@@ -90,7 +102,7 @@ namespace BAITAPBUOI5
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
-            mởTệpTinToolStripMenuItem_Click(sender, e);
+            lưuNôiDungVănBảnToolStripMenuItem_Click(sender, e);
         }
 
       
@@ -126,26 +138,41 @@ namespace BAITAPBUOI5
         //Định dạng chữ: Bold, Italic, Underline
         private void toolStripButton4_Click(object sender, EventArgs e)
         {
-            // In đậm
             Font currentFont = richTextBox1.SelectionFont ?? richTextBox1.Font;
-            FontStyle newStyle = currentFont.Style ^ FontStyle.Bold;
-            richTextBox1.SelectionFont = new Font(currentFont, newStyle);
+            FontStyle newFontStyle = currentFont.Style;
+
+            if (btnb.Checked)
+                newFontStyle |= FontStyle.Bold;
+            else
+                newFontStyle &= ~FontStyle.Bold;
+
+            richTextBox1.SelectionFont = new Font(currentFont, newFontStyle);
         }
         private void toolStripButton5_Click(object sender, EventArgs e)
         {
-            // In nghiêng
             Font currentFont = richTextBox1.SelectionFont ?? richTextBox1.Font;
-            FontStyle newStyle = currentFont.Style ^ FontStyle.Italic;
-            richTextBox1.SelectionFont = new Font(currentFont, newStyle);
+            FontStyle newFontStyle = currentFont.Style;
+
+            if (btnn.Checked)
+                newFontStyle |= FontStyle.Italic;
+            else
+                newFontStyle &= ~FontStyle.Italic;
+
+            richTextBox1.SelectionFont = new Font(currentFont, newFontStyle);
         }
 
         private void toolStripButton6_Click(object sender, EventArgs e)
         {
-            // Gạch dưới
             Font currentFont = richTextBox1.SelectionFont ?? richTextBox1.Font;
-            FontStyle newStyle = currentFont.Style ^ FontStyle.Underline;
-            richTextBox1.SelectionFont = new Font(currentFont, newStyle);
-            
+            FontStyle newFontStyle = currentFont.Style;
+
+            if (btng.Checked)
+                newFontStyle |= FontStyle.Underline;
+            else
+                newFontStyle &= ~FontStyle.Underline;
+
+            richTextBox1.SelectionFont = new Font(currentFont, newFontStyle);
+
         }
         private void thoátToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -168,19 +195,46 @@ namespace BAITAPBUOI5
 
         private void toolStripComboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            string fontName = toolStripComboBox1.SelectedItem?.ToString() ?? "Tahoma";
-            float fontSize = richTextBox1.SelectionFont?.Size ?? 14;
-            richTextBox1.SelectionFont = new Font(fontName, fontSize);
+            if (toolStripComboBox1.SelectedItem == null) return;
+
+            // lưu vị trí để khôi phục sau khi đổi
+            int selStart = richTextBox1.SelectionStart;
+            int selLength = richTextBox1.SelectionLength;
+
+            Font currentFont = richTextBox1.SelectionFont ?? richTextBox1.Font;
+            string newFontName = toolStripComboBox1.SelectedItem.ToString();
+            float currentSize = currentFont.Size;
+            FontStyle currentStyle = currentFont.Style;
+
+            if (selLength > 0)
+                richTextBox1.SelectionFont = new Font(newFontName, currentSize, currentStyle);
+            else
+                richTextBox1.Font = new Font(newFontName, currentSize, currentStyle);
+
+            // khôi phục selection (giữ highlighted)
+            richTextBox1.Select(selStart, selLength);
         }
 
         private void toolStripComboBox2_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (float.TryParse(toolStripComboBox2.SelectedItem?.ToString(), out float fontSize))
-            {
-                string fontName = richTextBox1.SelectionFont?.FontFamily.Name ?? "Tahoma";
-                richTextBox1.SelectionFont = new Font(fontName, fontSize);
-            }
+            if (!float.TryParse(toolStripComboBox2.SelectedItem?.ToString(), out float newSize))
+                return;
+
+            int selStart = richTextBox1.SelectionStart;
+            int selLength = richTextBox1.SelectionLength;
+
+            Font currentFont = richTextBox1.SelectionFont ?? richTextBox1.Font;
+            string currentFontName = currentFont.FontFamily.Name;
+            FontStyle currentStyle = currentFont.Style;
+
+            if (selLength > 0)
+                richTextBox1.SelectionFont = new Font(currentFontName, newSize, currentStyle);
+            else
+                richTextBox1.Font = new Font(currentFontName, newSize, currentStyle);
+
+            richTextBox1.Select(selStart, selLength);
         }
+        
 
         private void toolStripComboBox1_TextChanged(object sender, EventArgs e)
         {
@@ -209,6 +263,49 @@ namespace BAITAPBUOI5
         private void toolStripButton3_Click(object sender, EventArgs e)
         {
             mởTệpTinToolStripMenuItem_Click(sender,e);
+        }
+
+       
+
+        private void richTextBox1_SelectionChanged(object sender, EventArgs e)
+        {
+            lastSelectionStart = richTextBox1.SelectionStart;
+            lastSelectionLength = richTextBox1.SelectionLength;
+        }
+
+        private void toolStripComboBox1_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (lastSelectionLength > 0)
+                richTextBox1.Select(lastSelectionStart, lastSelectionLength);
+           
+        }
+
+        private void toolStripComboBox2_MouseDown(object sender, MouseEventArgs e)
+        {
+            // Giữ lại vùng chọn khi click vào combobox
+            if (lastSelectionLength > 0)
+                richTextBox1.Select(lastSelectionStart, lastSelectionLength);
+            
+        }
+
+        private void richTextBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void toolStripComboBox1_DropDown(object sender, EventArgs e)
+        {
+          
+        }
+
+        private void toolStripComboBox2_DropDown(object sender, EventArgs e)
+        {
+           
+        }
+
+        private void SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

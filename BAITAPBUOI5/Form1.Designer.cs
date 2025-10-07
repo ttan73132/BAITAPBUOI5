@@ -41,23 +41,30 @@
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton2 = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton3 = new System.Windows.Forms.ToolStripButton();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripComboBox1 = new System.Windows.Forms.ToolStripComboBox();
             this.toolStripComboBox2 = new System.Windows.Forms.ToolStripComboBox();
-            this.toolStripButton4 = new System.Windows.Forms.ToolStripButton();
-            this.toolStripButton5 = new System.Windows.Forms.ToolStripButton();
-            this.toolStripButton6 = new System.Windows.Forms.ToolStripButton();
-            this.toolStrip2 = new System.Windows.Forms.ToolStrip();
+            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            this.btnb = new System.Windows.Forms.ToolStripButton();
+            this.btnn = new System.Windows.Forms.ToolStripButton();
+            this.btng = new System.Windows.Forms.ToolStripButton();
+            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
+            this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
+            this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
+            this.toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
             this.menuStrip2.SuspendLayout();
             this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // richTextBox1
             // 
-            this.richTextBox1.Location = new System.Drawing.Point(12, 118);
+            this.richTextBox1.Location = new System.Drawing.Point(34, 101);
             this.richTextBox1.Name = "richTextBox1";
-            this.richTextBox1.Size = new System.Drawing.Size(484, 286);
+            this.richTextBox1.Size = new System.Drawing.Size(650, 429);
             this.richTextBox1.TabIndex = 0;
             this.richTextBox1.Text = "";
+            this.richTextBox1.SelectionChanged += new System.EventHandler(this.richTextBox1_SelectionChanged);
+            this.richTextBox1.TextChanged += new System.EventHandler(this.richTextBox1_TextChanged);
             // 
             // menuStrip2
             // 
@@ -68,7 +75,7 @@
             this.dinhDangToolStripMenuItem});
             this.menuStrip2.Location = new System.Drawing.Point(0, 0);
             this.menuStrip2.Name = "menuStrip2";
-            this.menuStrip2.Size = new System.Drawing.Size(800, 33);
+            this.menuStrip2.Size = new System.Drawing.Size(929, 33);
             this.menuStrip2.TabIndex = 2;
             this.menuStrip2.Text = "menuStrip2";
             // 
@@ -85,29 +92,34 @@
             // 
             // tạoVănBảnMớiToolStripMenuItem
             // 
+            this.tạoVănBảnMớiToolStripMenuItem.Image = global::BAITAPBUOI5.Properties.Resources.OIP;
             this.tạoVănBảnMớiToolStripMenuItem.Name = "tạoVănBảnMớiToolStripMenuItem";
-            this.tạoVănBảnMớiToolStripMenuItem.Size = new System.Drawing.Size(288, 34);
+            this.tạoVănBảnMớiToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.N)));
+            this.tạoVănBảnMớiToolStripMenuItem.Size = new System.Drawing.Size(349, 34);
             this.tạoVănBảnMớiToolStripMenuItem.Text = "Tạo văn bản mới";
             this.tạoVănBảnMớiToolStripMenuItem.Click += new System.EventHandler(this.tạoVănBảnMớiToolStripMenuItem_Click);
             // 
             // mởTệpTinToolStripMenuItem
             // 
+            this.mởTệpTinToolStripMenuItem.Image = global::BAITAPBUOI5.Properties.Resources.OIP__2_;
             this.mởTệpTinToolStripMenuItem.Name = "mởTệpTinToolStripMenuItem";
-            this.mởTệpTinToolStripMenuItem.Size = new System.Drawing.Size(288, 34);
+            this.mởTệpTinToolStripMenuItem.Size = new System.Drawing.Size(349, 34);
             this.mởTệpTinToolStripMenuItem.Text = "Mở tệp tin";
             this.mởTệpTinToolStripMenuItem.Click += new System.EventHandler(this.mởTệpTinToolStripMenuItem_Click);
             // 
             // lưuNôiDungVănBảnToolStripMenuItem
             // 
+            this.lưuNôiDungVănBảnToolStripMenuItem.Image = global::BAITAPBUOI5.Properties.Resources.OIP__1_1;
             this.lưuNôiDungVănBảnToolStripMenuItem.Name = "lưuNôiDungVănBảnToolStripMenuItem";
-            this.lưuNôiDungVănBảnToolStripMenuItem.Size = new System.Drawing.Size(288, 34);
+            this.lưuNôiDungVănBảnToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S)));
+            this.lưuNôiDungVănBảnToolStripMenuItem.Size = new System.Drawing.Size(349, 34);
             this.lưuNôiDungVănBảnToolStripMenuItem.Text = "Lưu nôi dung văn bản";
             this.lưuNôiDungVănBảnToolStripMenuItem.Click += new System.EventHandler(this.lưuNôiDungVănBảnToolStripMenuItem_Click);
             // 
             // thoátToolStripMenuItem
             // 
             this.thoátToolStripMenuItem.Name = "thoátToolStripMenuItem";
-            this.thoátToolStripMenuItem.Size = new System.Drawing.Size(288, 34);
+            this.thoátToolStripMenuItem.Size = new System.Drawing.Size(349, 34);
             this.thoátToolStripMenuItem.Text = "Thoát";
             this.thoátToolStripMenuItem.Click += new System.EventHandler(this.thoátToolStripMenuItem_Click);
             // 
@@ -123,16 +135,22 @@
             this.toolStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripButton1,
+            this.toolStripSeparator5,
             this.toolStripButton2,
+            this.toolStripSeparator6,
             this.toolStripButton3,
+            this.toolStripSeparator1,
             this.toolStripComboBox1,
             this.toolStripComboBox2,
-            this.toolStripButton4,
-            this.toolStripButton5,
-            this.toolStripButton6});
+            this.toolStripSeparator2,
+            this.btnb,
+            this.toolStripSeparator3,
+            this.btnn,
+            this.toolStripSeparator4,
+            this.btng});
             this.toolStrip1.Location = new System.Drawing.Point(0, 33);
             this.toolStrip1.Name = "toolStrip1";
-            this.toolStrip1.Size = new System.Drawing.Size(800, 33);
+            this.toolStrip1.Size = new System.Drawing.Size(929, 33);
             this.toolStrip1.TabIndex = 3;
             this.toolStrip1.Text = "toolStrip1";
             // 
@@ -166,65 +184,88 @@
             this.toolStripButton3.Text = "toolStripButton3";
             this.toolStripButton3.Click += new System.EventHandler(this.toolStripButton3_Click);
             // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(6, 33);
+            // 
             // toolStripComboBox1
             // 
             this.toolStripComboBox1.Name = "toolStripComboBox1";
             this.toolStripComboBox1.Size = new System.Drawing.Size(121, 33);
-            this.toolStripComboBox1.SelectedIndexChanged += new System.EventHandler(this.toolStripComboBox1_SelectedIndexChanged);
-            this.toolStripComboBox1.TextChanged += new System.EventHandler(this.toolStripComboBox1_TextChanged);
+            this.toolStripComboBox1.DropDown += new System.EventHandler(this.toolStripComboBox1_DropDown);
+            this.toolStripComboBox1.SelectedIndexChanged += new System.EventHandler(this.SelectedIndexChanged);
             // 
             // toolStripComboBox2
             // 
             this.toolStripComboBox2.Name = "toolStripComboBox2";
             this.toolStripComboBox2.Size = new System.Drawing.Size(121, 33);
-            this.toolStripComboBox2.SelectedIndexChanged += new System.EventHandler(this.toolStripComboBox2_SelectedIndexChanged);
-            this.toolStripComboBox2.TextChanged += new System.EventHandler(this.toolStripComboBox2_TextChanged);
+            this.toolStripComboBox2.DropDown += new System.EventHandler(this.toolStripComboBox2_DropDown);
+            this.toolStripComboBox2.SelectedIndexChanged += new System.EventHandler(this.SelectedIndexChanged);
             // 
-            // toolStripButton4
+            // toolStripSeparator2
             // 
-            this.toolStripButton4.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.toolStripButton4.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton4.Image")));
-            this.toolStripButton4.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton4.Name = "toolStripButton4";
-            this.toolStripButton4.Size = new System.Drawing.Size(34, 28);
-            this.toolStripButton4.Text = "toolStripButton4";
-            this.toolStripButton4.Click += new System.EventHandler(this.toolStripButton4_Click);
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new System.Drawing.Size(6, 33);
             // 
-            // toolStripButton5
+            // btnb
             // 
-            this.toolStripButton5.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.toolStripButton5.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton5.Image")));
-            this.toolStripButton5.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton5.Name = "toolStripButton5";
-            this.toolStripButton5.Size = new System.Drawing.Size(34, 28);
-            this.toolStripButton5.Text = "toolStripButton5";
-            this.toolStripButton5.Click += new System.EventHandler(this.toolStripButton5_Click);
+            this.btnb.CheckOnClick = true;
+            this.btnb.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.btnb.Image = ((System.Drawing.Image)(resources.GetObject("btnb.Image")));
+            this.btnb.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.btnb.Name = "btnb";
+            this.btnb.Size = new System.Drawing.Size(34, 28);
+            this.btnb.Text = "toolStripButton4";
+            this.btnb.Click += new System.EventHandler(this.toolStripButton4_Click);
             // 
-            // toolStripButton6
+            // btnn
             // 
-            this.toolStripButton6.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.toolStripButton6.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton6.Image")));
-            this.toolStripButton6.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton6.Name = "toolStripButton6";
-            this.toolStripButton6.Size = new System.Drawing.Size(34, 28);
-            this.toolStripButton6.Text = "toolStripButton6";
-            this.toolStripButton6.Click += new System.EventHandler(this.toolStripButton6_Click);
+            this.btnn.CheckOnClick = true;
+            this.btnn.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.btnn.Image = ((System.Drawing.Image)(resources.GetObject("btnn.Image")));
+            this.btnn.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.btnn.Name = "btnn";
+            this.btnn.Size = new System.Drawing.Size(34, 28);
+            this.btnn.Text = "toolStripButton5";
+            this.btnn.Click += new System.EventHandler(this.toolStripButton5_Click);
             // 
-            // toolStrip2
+            // btng
             // 
-            this.toolStrip2.ImageScalingSize = new System.Drawing.Size(24, 24);
-            this.toolStrip2.Location = new System.Drawing.Point(0, 66);
-            this.toolStrip2.Name = "toolStrip2";
-            this.toolStrip2.Size = new System.Drawing.Size(800, 25);
-            this.toolStrip2.TabIndex = 4;
-            this.toolStrip2.Text = "toolStrip2";
+            this.btng.CheckOnClick = true;
+            this.btng.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.btng.Image = ((System.Drawing.Image)(resources.GetObject("btng.Image")));
+            this.btng.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.btng.Name = "btng";
+            this.btng.Size = new System.Drawing.Size(34, 28);
+            this.btng.Text = "toolStripButton6";
+            this.btng.Click += new System.EventHandler(this.toolStripButton6_Click);
+            // 
+            // toolStripSeparator3
+            // 
+            this.toolStripSeparator3.Name = "toolStripSeparator3";
+            this.toolStripSeparator3.Size = new System.Drawing.Size(6, 33);
+            // 
+            // toolStripSeparator4
+            // 
+            this.toolStripSeparator4.Name = "toolStripSeparator4";
+            this.toolStripSeparator4.Size = new System.Drawing.Size(6, 33);
+            // 
+            // toolStripSeparator5
+            // 
+            this.toolStripSeparator5.Name = "toolStripSeparator5";
+            this.toolStripSeparator5.Size = new System.Drawing.Size(6, 33);
+            // 
+            // toolStripSeparator6
+            // 
+            this.toolStripSeparator6.Name = "toolStripSeparator6";
+            this.toolStripSeparator6.Size = new System.Drawing.Size(6, 33);
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.toolStrip2);
+            this.ClientSize = new System.Drawing.Size(929, 596);
             this.Controls.Add(this.toolStrip1);
             this.Controls.Add(this.richTextBox1);
             this.Controls.Add(this.menuStrip2);
@@ -254,14 +295,19 @@
         private System.Windows.Forms.ToolStripButton toolStripButton3;
         private System.Windows.Forms.ToolStripComboBox toolStripComboBox1;
         private System.Windows.Forms.ToolStripComboBox toolStripComboBox2;
-        private System.Windows.Forms.ToolStripButton toolStripButton4;
-        private System.Windows.Forms.ToolStripButton toolStripButton5;
-        private System.Windows.Forms.ToolStripButton toolStripButton6;
+        private System.Windows.Forms.ToolStripButton btnb;
+        private System.Windows.Forms.ToolStripButton btnn;
+        private System.Windows.Forms.ToolStripButton btng;
         private System.Windows.Forms.ToolStripMenuItem tạoVănBảnMớiToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem mởTệpTinToolStripMenuItem;
-        private System.Windows.Forms.ToolStrip toolStrip2;
         private System.Windows.Forms.ToolStripMenuItem lưuNôiDungVănBảnToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem thoátToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator6;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
     }
 }
 

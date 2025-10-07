@@ -1109,7 +1109,7 @@
         IbrhdHT6kP8FeL52SWdYhNcAAAAASUVORK5CYII=
 </value>
   </data>
-  <data name="toolStripButton4.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnb.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAARMAAADcCAYAAABTYEVtAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
         YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAC44SURBVHhe7Z13uG1Vee7PwV6x0EHpoImaG0tyb6KCCtgQ
@@ -1312,7 +1312,7 @@
         8Uzo5vzsFz9vcXHR5yRJEidqx5pf3PDLRiAsQgbxWpIkSSTqx/8DtKueENKMMCcAAAAASUVORK5CYII=
 </value>
   </data>
-  <data name="toolStripButton5.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnn.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAX0AAADcCAYAAACcTnGuAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
         YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAOtHSURBVHhe7P177K7rXtf3DljMNdcZWIvDcoGiHLRSErUH
@@ -2322,7 +2322,7 @@
         BB4+FVcyJt+puMgP+UpG8v8PmKVnWjV4464AAAAASUVORK5CYII=
 </value>
   </data>
-  <data name="toolStripButton6.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btng.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAYMAAADcCAYAAACSy82EAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
         YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAP+lSURBVHhezN15rHbfXdf94yylUDqgBWsFJdZggjESbSoa
@@ -3652,9 +3652,6 @@
         AAAASUVORK5CYII=
 </value>
   </data>
-  <metadata name="toolStrip2.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>478, 17</value>
-  </metadata>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         AAABAAEAAKsAAAEAIACIwQIAFgAAACgAAAAAAQAAVgEAAAEAIAAAAAAAAKwCABILAAASCwAAAAAAAAAA
